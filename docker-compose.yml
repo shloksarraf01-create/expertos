@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: expertos
+      POSTGRES_PASSWORD: expertos_dev
+      POSTGRES_DB: expertos
+    ports:
+      - "5432:5432"
+    volumes:
+      - expertos_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expertos -d expertos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  expertos_pg:

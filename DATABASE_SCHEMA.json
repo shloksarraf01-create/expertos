@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "organizations": [
+      "id",
+      "name",
+      "country",
+      "created_at"
+    ],
+    "users": [
+      "id",
+      "organization_id",
+      "email",
+      "full_name",
+      "password_hash",
+      "role",
+      "is_active"
+    ],
+    "clients": [
+      "id",
+      "organization_id",
+      "name",
+      "industry",
+      "email",
+      "country"
+    ],
+    "assignments": [
+      "id",
+      "organization_id",
+      "client_id",
+      "title",
+      "service_type",
+      "description",
+      "status",
+      "priority",
+      "assigned_to",
+      "reviewer_id",
+      "ai_summary",
+      "ai_result",
+      "requires_review"
+    ],
+    "documents": [
+      "id",
+      "organization_id",
+      "assignment_id",
+      "filename",
+      "content_type",
+      "storage_key",
+      "size_bytes"
+    ],
+    "reviews": [
+      "id",
+      "assignment_id",
+      "reviewer_id",
+      "decision",
+      "comments"
+    ],
+    "audit_events": [
+      "id",
+      "organization_id",
+      "actor_id",
+      "entity_type",
+      "entity_id",
+      "action",
+      "details"
+    ]
+  },
+  "roles": [
+    "admin",
+    "client",
+    "operator",
+    "reviewer"
+  ],
+  "assignment_statuses": [
+    "new",
+    "ai_processing",
+    "operator_review",
+    "in_progress",
+    "expert_review",
+    "changes_requested",
+    "completed",
+    "rejected"
+  ]
+}
